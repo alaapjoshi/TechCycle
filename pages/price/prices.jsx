@@ -16,8 +16,7 @@ export default function Prices() {
 
   // Constants for api
   const API_URL = "https://api.openai.com/v1/chat/completions"
-  const apiKey = "Get your own OpenAPI key lol"
-
+  const apiKey = "REMOVED"
 
   // Sending request function(async means that it wont update anything until everything completes)
   const handleEstimateValue = async () => {

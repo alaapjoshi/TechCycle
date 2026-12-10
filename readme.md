@@ -8,7 +8,7 @@
 
 ## About
 
-Built solo at **PeddieHacks 2023**, with a project update dated **August 19, 2023**. TechCycle helps people reuse electronics by browsing spare parts, creating listings, and requesting resale price estimates. React Native provides the mobile interface, Firebase stores listings and photos, and a local Node.js service handles price requests. It won **Solo Prize (USA Address only)**; [Devpost](https://devpost.com/software/techcycle) lists Alaap Joshi as its sole creator.
+TechCycle helps people reuse electronics by browsing spare parts, creating listings, and requesting resale price estimates. Alaap Joshi built it solo at PeddieHacks 2023 (project update dated August 19, 2023), where it won the Solo Prize (USA Address only); [Devpost](https://devpost.com/software/techcycle) lists Alaap Joshi as its sole creator. React Native provides the mobile interface, Firebase stores listings and photos, and a local Node.js service handles price requests so the OpenAI key never reaches the app.
 
 ## Features
 
@@ -16,25 +16,26 @@ Built solo at **PeddieHacks 2023**, with a project update dated **August 19, 202
 - Creates listings with a photo, title, notes, condition, and price, saving the photo URL after upload.
 - Estimates approximate device or part prices through a local OpenAI proxy, with loading and error feedback.
 - Displays a map with fixed repair-shop markers in the Cupertino area.
+- Keeps the private OpenAI key on the local server and out of the app bundle.
 
 ## Gallery
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-1.png" alt="Home feed with electronics parts in Trending and For You carousels" /><br /><sub>Browse spare parts in the original demo</sub></td>
-    <td width="50%"><img src="docs/images/gallery-2.png" alt="Item detail screen showing a camera module, condition, notes, and price" /><br /><sub>Inspect a listing; checkout is a placeholder</sub></td>
+    <td width="50%"><img src="docs/images/gallery-1.png" alt="Home feed with Trending and For You carousels showing an OnePlus 9T speaker and an iPhone 7 digitizer" /><br /><sub>Home feed with Trending and For You carousels of spare parts</sub></td>
+    <td width="50%"><img src="docs/images/gallery-2.png" alt="Item detail screen for an iPhone 6 camera module, condition Good, priced at 10 dollars, with a Buy Now button" /><br /><sub>Listing detail with photo, notes, condition, and asking price; checkout is a placeholder</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-3.png" alt="Price screen displaying estimated ranges for an iPhone 11 battery" /><br /><sub>Request resale price estimates</sub></td>
-    <td width="50%"><img src="docs/images/gallery-4.png" alt="Native map showing the Apple Park repair marker" /><br /><sub>Explore fixed sample repair locations</sub></td>
+    <td width="50%"><img src="docs/images/gallery-3.png" alt="Price estimate screen with the query iPhone 11 Battery and resale ranges listed by condition" /><br /><sub>Price tab returning resale ranges by condition for an iPhone 11 battery</sub></td>
+    <td width="50%"><img src="docs/images/gallery-4.png" alt="Native map near Apple Park with a red pin labeled Apple Park Repair Center" /><br /><sub>Map with a fixed repair-shop pin at Apple Park Repair Center</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-5.png" alt="Listing form with title, condition, notes, price, and photo" /><br /><sub>Create a spare-part listing</sub></td>
-    <td width="50%"><img src="docs/images/gallery-6.png" alt="Diagram connecting the app to Firebase and a local price service" /><br /><sub>Current architecture: credentials stay on the server</sub></td>
+    <td width="50%"><img src="docs/images/gallery-5.png" alt="Upload form filled with title iPhone 11 Battery, condition Like-new, notes, price 25 dollars, and a Choose Image button" /><br /><sub>Upload form with title, condition, notes, price, and photo picker</sub></td>
+    <td width="50%"><img src="docs/images/gallery-6.png" alt="Diagram: Expo app connects to Firebase for listings and photos, and to a local Node.js server that calls the OpenAI Responses API" /><br /><sub>Architecture diagram: Firebase holds listings and photos; the local server holds the OpenAI key</sub></td>
   </tr>
 </table>
 
-The first four images are frames from the [original Devpost demo](https://www.youtube.com/watch?v=VKVpra67uo4), recorded in 2023; the current interface and price service differ. The upload image is an existing local capture. Sources and regeneration instructions are in [the image notes](docs/images/README.md).
+Gallery images 1 to 4 are frames from the [original Devpost demo](https://www.youtube.com/watch?v=VKVpra67uo4), recorded in 2023; the current interface and price service differ. Image 5 is a local capture of the upload form, and image 6 is a diagram checked against the current source. [Image sources](docs/images/README.md)
 
 ## Tech Stack
 
@@ -50,8 +51,8 @@ The first four images are frames from the [original Devpost demo](https://www.yo
 
 ### Prerequisites
 
-- Node.js 20.12 or newer (the `server` script uses `--env-file`). The app targets Expo SDK 49, so use an iOS Simulator or Android setup that supports SDK 49 development builds.
-- Xcode and an iOS Simulator on macOS, or a compatible Android development environment.
+- Node.js 20.12 or newer (the `server` script uses `--env-file`).
+- Xcode and an iOS Simulator on macOS, or a compatible Android environment. The app targets Expo SDK 49, so the simulator or device must support SDK 49 development.
 - A Firebase project with Firestore and Storage enabled and rules suitable for your own development data.
 - Optional: an OpenAI API key with billing and access to the configured model, for price estimates.
 
@@ -64,9 +65,9 @@ npm ci
 npm run setup
 ~~~
 
-The setup wizard asks for the private OpenAI key without displaying it, then asks for Firebase's web app configuration. Find the Firebase fields in your project's web app settings. It writes ignored `.env` and `server/.env` files; leave fields blank to configure later. The app opens without Firebase configured and explains what is missing.
+The setup wizard asks for the private OpenAI key without displaying it, then asks for Firebase's web app configuration, which you can find in your project's web app settings. It writes ignored `.env` and `server/.env` files; leave fields blank to configure later. The app opens without Firebase configured and explains what is missing.
 
-Firebase's `EXPO_PUBLIC_FIREBASE_*` settings identify the client project and are bundled into the app. Protect your data with Firebase rules. **Never put a private OpenAI key in an `EXPO_PUBLIC_*` variable.** It belongs only in `server/.env` as `OPENAI_API_KEY`. The default `OPENAI_MODEL` is `gpt-4.1-mini` and can be changed in that server file.
+Firebase's `EXPO_PUBLIC_FIREBASE_*` settings identify the client project and are bundled into the app, so protect your data with Firebase rules. Never put a private OpenAI key in an `EXPO_PUBLIC_*` variable; it belongs only in `server/.env` as `OPENAI_API_KEY`. The default `OPENAI_MODEL` is `gpt-4.1-mini` and can be changed in that file.
 
 For manual setup instead:
 
@@ -91,9 +92,11 @@ Start the mobile app in another terminal, from the same project directory:
 npm run ios
 ~~~
 
-The Home tab displays configured Firestore collections: `trending`, `foryou`, and `store`. Existing listing documents use `title`, `desc`, `price`, `imageURL`, and `condition`; the carousel supplies the document ID for its list key. Use the center upload button to select a photo and add a listing to `foryou`. Each listing is saved with its uploaded photo, title, description, price, and condition.
+The Home tab displays the `trending`, `foryou`, and `store` Firestore collections. Listing documents use `title`, `desc`, `price`, `imageURL`, and `condition`. Use the center upload button to select a photo and add a listing to `foryou`.
 
-On the price tab, enter a device or part description such as `iPhone 11 replacement battery` and tap **Estimate Value**. Estimates depend on the model and are not live marketplace quotes. Without server credentials, the app shows a setup message. The local service listens only at `http://127.0.0.1:3012`; this works from the iOS Simulator on the same Mac. A physical phone cannot reach that loopback service. Remote hosting, authentication, and physical-device AI access are future deployment work.
+On the price tab, enter a description such as `iPhone 11 replacement battery` and tap **Estimate Value**. Estimates depend on the model and are not live marketplace quotes. Without server credentials, the app shows a setup message. The service listens only at `http://127.0.0.1:3012`, which works from the iOS Simulator on the same Mac; a physical phone cannot reach it.
+
+Purchasing, messaging, cart actions, and search filtering are unfinished, and the repair-shop markers are fixed locations in Cupertino rather than live nearby results.
 
 Run the automated checks without an API key or Firebase account:
 
@@ -101,7 +104,7 @@ Run the automated checks without an API key or Firebase account:
 npm test
 ~~~
 
-Tests cover price-service requests and the image-upload/listing-save sequence without contacting external services.
+The tests cover price-service requests and the image-upload and listing-save sequence without contacting external services.
 
 ## Project Structure
 
@@ -111,12 +114,14 @@ TechCycle/
   Navigate.jsx               # bottom navigation
   firebase.js                # shared Firebase initialization and public configuration
   pages/Home/                # listing carousels and item details
-  pages/upload/              # image selection and sequenced listing creation
+  pages/upload/              # image selection and sequenced listing creation (with tests)
   pages/price/               # local-server price-estimate client
   pages/map/                 # fixed repair-shop markers
   server/                    # private-key local AI proxy and tests
   scripts/setup.mjs          # interactive local configuration
+  assets/                    # app icons and splash image
   docs/images/               # cover, gallery, and their HTML sources (src/)
+  .env.example               # public client configuration template
 ~~~
 
 ## How It Works
@@ -133,26 +138,19 @@ flowchart LR
   Proxy --> App
 ~~~
 
-Image selection stays local until submission. The submit flow awaits one Storage upload and the resulting download URL before writing the listing document; an upload failure prevents the write. Price requests send only the item description to the local service, which validates the request and calls OpenAI using its server-side credential. The proxy limits request size, restricts browser origins to localhost, and returns errors without provider credentials.
-
-## Known Limitations
-
-- The app uses Expo SDK 49 and needs a compatible development client.
-- Purchasing, messaging, cart actions, and search filtering are unfinished.
-- Repair-shop markers are fixed locations in Cupertino, not live nearby results.
-- Price estimates are model-generated ranges, not live marketplace quotes.
-- Authentication and production hosting are not included. The local AI service runs on the same Mac as the iOS Simulator.
+Image selection stays local until submission. The submit flow awaits one Storage upload and the resulting download URL before writing the listing document, so an upload failure prevents the write. Price requests send only the item description to the local service, which validates the request and calls OpenAI with its server-side credential. The proxy limits request size, restricts browser origins to localhost, and returns errors without provider credentials.
 
 ## Future Improvements
 
 - Add authenticated listing ownership and rules before sharing a hosted marketplace.
 - Implement search filtering and refresh listings after an upload.
-- Add deliberate cleanup for uploaded photos whose listing write fails.
-- Replace fixed repair markers with a maintained location source and deploy an authenticated price service.
+- Add cleanup for uploaded photos whose listing write fails.
+- Replace the fixed repair markers with a maintained location source.
+- Deploy an authenticated price service so physical devices can use estimates.
 
 ## Author
 
-**Alaap Joshi** - Computer Science + Cognitive Science, Rutgers University-New Brunswick
+**Alaap Joshi** - Computer Science + Data Science, Rutgers University-New Brunswick
 [GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
 
 ## License

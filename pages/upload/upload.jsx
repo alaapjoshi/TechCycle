@@ -61,7 +61,7 @@ export default function Upload() {
     if (uploading) return;
     if (!firebaseConfigured) {
       setError(
-        'Run npm run setup and configure Firebase before adding an item.'
+        'Demo mode: listings are not saved. Run npm run setup to connect Firebase.'
       );
       return;
     }
@@ -127,7 +127,7 @@ export default function Upload() {
         <Text style={typography.title}>Upload an item</Text>
         {!firebaseConfigured ? (
           <Text style={ui.error}>
-            Firebase is not configured. Run npm run setup on your Mac.
+            Demo mode: add your Firebase keys (npm run setup) to save listings.
           </Text>
         ) : null}
         <View style={[ui.card, styles.form]}>

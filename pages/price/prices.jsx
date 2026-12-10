@@ -9,6 +9,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import axios from 'axios';
+import { demoEstimate } from '../../demoData';
+import { firebaseConfigured } from '../../firebase';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { colors, sizes, spacing, typography, ui } from '../../theme';
 
@@ -30,6 +32,11 @@ export default function Prices() {
     setLoading(true);
     setError('');
     setEstimatedValue('');
+    if (!firebaseConfigured) {
+      setEstimatedValue(demoEstimate);
+      setLoading(false);
+      return;
+    }
     try {
       const response = await axios.post(
         `${serverURL.replace(/\/$/, '')}/estimate`,

@@ -14,6 +14,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { InterTight_400Regular, useFonts } from '@expo-google-fonts/dev';
 import { db, firebaseConfigured } from '../../firebase';
+import { demoListings } from '../../demoData';
 import {
   colors,
   navigationTheme,
@@ -63,7 +64,7 @@ function ListingsScreen() {
 
   useEffect(() => {
     if (!firebaseConfigured) {
-      setLoadError('Run npm run setup to connect your Firebase project.');
+      setListings(demoListings);
       return;
     }
 

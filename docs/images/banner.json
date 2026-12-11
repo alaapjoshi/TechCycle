@@ -1,0 +1,23 @@
+{
+  "title": "TechCycle",
+  "eyebrow": "PeddieHacks 2023 Solo Prize",
+  "tagline": "Find, list, and price spare electronics parts for repair and resale.",
+  "chips": [
+    "React Native",
+    "Expo",
+    "Firebase",
+    "Node.js"
+  ],
+  "accent": "#38BDF8",
+  "stats": [
+    [
+      "7",
+      "Automated tests"
+    ],
+    [
+      "9",
+      "Fixed map pins"
+    ]
+  ],
+  "shot": "/Users/alaapjoshi/Developer/readme-redo/TechCycle/docs/images/src/shots/demo-home.png"
+}
